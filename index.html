@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MC Paiva</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    /* ==================== ESTILO ==================== */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Lemon&display=swap');
+
+    :root {
+      --cor-destaque: #FFD700; /* dourado */
+      --cor-fundo: #000000;
+      --cor-texto: #ffffff;
+    }
+
+    body {
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+    }
+
+    header {
+      background-color: var(--cor-fundo);
+    }
+
+    .nav-link {
+      color: var(--cor-destaque);
+      font-weight: 600;
+    }
+
+    .inicio-fundo {
+      background: linear-gradient(90deg, #000000 40%, rgba(0, 0, 0, 0.6)),
+        url('https://zybproducoes.com.br/wp-content/uploads/2024/09/paiva-3.jpg') center/cover;
+      border-radius: 40px;
+      width: 100%;
+      height: 606px;
+      padding: 40px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .img-inicio {
+      position: absolute;
+      right: 2rem;
+      bottom: 0;
+      max-width: 450px; /* limite de largura */
+      width: 100%;
+      height: auto; /* mantém proporção */
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    }
+
+    .esquerda-conteudo {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      z-index: 2;
+    }
+
+    .botao-inicio {
+      background-color: var(--cor-destaque);
+      border-radius: 30px;
+      border: none;
+      width: 14em;
+      height: 3em;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .display-4 {
+      text-shadow: -5px 5px var(--cor-destaque);
+    }
+
+    h2 {
+      font-family: 'Lemon', serif;
+      font-size: 2.5em;
+      color: var(--cor-destaque);
+    }
+
+    #galeria {
+      background-color: #111;
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    #contato {
+      background: url('https://zybproducoes.com.br/wp-content/uploads/2024/09/paiva-2.jpg') center/cover;
+      padding: 4rem 0;
+    }
+
+    .formulario {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 2rem;
+      border-radius: 10px;
+      color: var(--cor-texto);
+      border: 2px solid var(--cor-destaque);
+    }
+
+    .formulario button {
+      background-color: var(--cor-destaque);
+      color: #000;
+      font-weight: bold;
+    }
+
+    .form-control {
+      background-color: #222;
+      color: var(--cor-texto);
+      border: 1px solid var(--cor-destaque);
+    }
+
+    footer {
+      background-color: #000;
+      color: var(--cor-texto);
+    }
+
+    /* Acessibilidade */
+    .menu-acessibilidade {
+      position: fixed;
+      top: 2rem;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .rotacao-botao {
+      transform: rotate(-90deg);
+      transform-origin: right center;
+    }
+
+    .opcoes-acessibilidade {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .opcoes-acessibilidade button {
+      margin-bottom: 5px;
+    }
+
+    .apresenta-lista {
+      display: none;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .inicio-fundo {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+      }
+
+      .img-inicio {
+        position: static;
+        margin-top: 1rem;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .esquerda-conteudo {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="p-5">
+    <nav class="container d-flex justify-content-between align-items-center">
+      <img src="https://zybproducoes.com.br/wp-content/uploads/2024/09/paiva-2.jpg" class="nav-img" loading="lazy"
+        alt="Logo MC Paiva" width="120">
+      <ul class="nav mt-5">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+      </ul>
+      <div id="acessibilidade" class="menu-acessibilidade">
+        <button id="botao-acessibilidade" class="btn btn-warning fw-bold rotacao-botao"
+          aria-expanded="false">acessibilidade</button>
+        <div id="opcoes-acessibilidade" class="opcoes-acessibilidade apresenta-lista">
+          <button id="aumentar-fonte" class="btn btn-warning fw-bold">A+</button>
+          <button id="diminuir-fonte" class="btn btn-warning fw-bold">A-</button>
+          <button id="alterna-contraste" class="btn btn-warning fw-bold"><i class="bi bi-shadows"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-5">
+
+    <!-- INÍCIO -->
+    <section id="inicio" class="my-5">
+      <div class="inicio-fundo">
+        <div class="esquerda-conteudo">
+          <h1 class="display-4 text-white fst-italic fw-bold">Bem-vindo ao universo de</h1>
+          <img
+            src="https://cdn.omatogrossense.com/app/uploads/2025/04/28165142/bef48290-d276-4d58-9a49-33595d915dfa-1-e1745873528960.jpeg"
+            class="mb-3" width="400" loading="lazy" alt="Logo MC Paiva">
+          <a href="#sobre" class="btn btn-primary btn-lg botao-inicio fw-semibold">Quero conhecer!</a>
+        </div>
+        <img src="https://zybproducoes.com.br/wp-content/uploads/2024/09/paiva-3.jpg" alt="MC Paiva cantando em um show"
+          class="img-fluid img-inicio">
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="my-5 pt-6" tabindex="0">
+      <div class="container d-flex align-items-center ">
+        <div class="col-4 d-flex justify-content-center ">
+          <img
+            src="https://portalpopline.com.br/wp-content/uploads/2022/04/@McDaviPaiva.png"
+            class="rounded-pill" width="273" height="331" loading="lazy" alt="MC Paiva de perfil">
+        </div>
+        <div class="col-5">
+          <h2>Quem é o MC Paiva?</h2>
+          <p class="p-2">MC Paiva é um dos nomes mais fortes do funk brasileiro atual. Conhecido por suas letras que
+            retratam a realidade das quebradas e sua energia contagiante nos palcos, ele conquistou milhões de fãs em
+            pouco tempo de carreira. Com sucessos que viralizaram nas redes sociais e parcerias com grandes artistas, MC
+            Paiva é hoje um dos principais representantes da nova geração do funk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" tabindex="0">
+      <h2 class="text-center pt-5">Galeria</h2>
+      <div class="container p-3 mt-3 fundo-galeria ">
+        <div class="row justify-content-md-center">
+          <div class="col-md-4">
+            <img src="https://atracaoideal.com.br/wp-content/uploads/2024/03/MC-Paiva-03.jpg"
+              class="img-fluid rounded-5" loading="lazy" alt="MC Paiva em show com público">
+          </div>
+          <div class="col-md-4">
+            <img src="https://atracaoideal.com.br/wp-content/uploads/2024/03/MC-Paiva-04.jpeg"
+              class="img-fluid rounded-5" loading="lazy" alt="MC Paiva em estúdio">
+          </div>
+        </div>
+        <div class="row mt-4  justify-content-md-center">
+          <div class="col-md-4">
+            <img src="https://atracaoideal.com.br/wp-content/uploads/2024/03/MC-Paiva-01.jpg"
+              class="img-fluid rounded-5" loading="lazy" alt="MC Paiva sorrindo para foto">
+          </div>
+          <div class="col-md-4">
+            <img src="https://zybproducoes.com.br/wp-content/uploads/2024/09/paiva-2.jpg"
+              class="img-fluid rounded-5" loading="lazy" alt="MC Paiva com fãs">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container p-5 d-flex justify-content-center">
+        <div class="col-md-8 col-lg-10 rounded-5 formulario">
+          <h2 class="mb-3">Entre em contato</h2>
+          <form>
+            <div class="form-group mb-3">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" class="form-control rounded-3 mt-1"
+                placeholder="Digite seu nome completo">
+            </div>
+            <div class="form-group mb-3">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control rounded-3 mt-1"
+                placeholder="Digite seu email">
+            </div>
+            <div class="form-group mb-3">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" class="form-control rounded-4 mt-2" rows="4"
+                placeholder="Escreva sua mensagem"></textarea>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-warning btn-lg rounded-pill">Enviar mensagem</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center p-3 fst-italic">
+    <p>Acesse nossas redes:</p>
+    <i class="bi bi-whatsapp"></i>
+    <i class="bi bi-instagram"></i>
+    <i class="bi bi-tiktok"></i>
+    <p class="mt-3">Projeto fictício inspirado em MC Paiva - sem fins comerciais.</p>
+  </footer>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const botaoDeAcessibilidade = document.getElementById('botao-acessibilidade')
+      const opcoesDeAcessibilidade = document.getElementById('opcoes-acessibilidade')
+
+      botaoDeAcessibilidade.addEventListener('click', function () {
+        botaoDeAcessibilidade.classList.toggle('rotacao-botao');
+        opcoesDeAcessibilidade.classList.toggle('apresenta-lista')
+        const botaoSelecionado = botaoDeAcessibilidade.getAttribute('aria-expanded') === 'true';
+        botaoDeAcessibilidade.setAttribute('aria-expanded', !botaoSelecionado)
+      })
+
+      const aumentaFonteBotao = document.getElementById('aumentar-fonte');
+      const diminuiFonteBotao = document.getElementById('diminuir-fonte');
+      const alternaContraste = document.getElementById('alterna-contraste')
+
+      let tamanhoAtualFonte = 1;
+
+      aumentaFonteBotao.addEventListener('click', function () {
+        tamanhoAtualFonte += 0.1;
+        document.body.style.fontSize = `${tamanhoAtualFonte}rem`
+      })
+
+      diminuiFonteBotao.addEventListener('click', function () {
+        tamanhoAtualFonte -= 0.1;
+        document.body.style.fontSize = `${tamanhoAtualFonte}rem`
+      })
+
+      alternaContraste.addEventListener('click', function () {
+        document.body.classList.toggle('alto-contraste')
+      })
+    })
+
+    ScrollReveal().reveal('#inicio', { delay: 500 });
+    ScrollReveal().reveal('#sobre', { delay: 500 });
+    ScrollReveal().reveal('#galeria', { delay: 500 });
+    ScrollReveal().reveal('#contato', { delay: 500 });
+  </script>
+</body>
+
+</html>
